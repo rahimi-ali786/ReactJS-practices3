@@ -1,17 +1,30 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+// import App from './app';
+import Home from './components/home';
+import About from './components/about';
+import Courses from './components/courses';
+import Tab1 from './components/tab1';
+import Tab2 from './components/tab2';
+import Content from './components/content'; 
+import Dashboard from './components/dashboard';
+
+import {BrowserRouter as Router, Route, Routes, Navigate} from 'react-router-dom';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+  <Router>
+    <Routes>
+      <Route path='/' element={<Home/>} />
+      <Route path='/home' element={<Navigate replace to='/'/>} />
+      <Route path='/about' element={<About/>} />
+      <Route path='/dashboard' element={<Dashboard/>} />
+      <Route path='/courses' element={<Courses/>}>
+        <Route path='tab1' element={<Tab1/>} >
+          <Route path=':id' element={<Content/>} />
+        </Route>
+        <Route path='tab2' element={<Tab2/>} />
+      </Route>
+    </Routes>
+  </Router>
+); 
